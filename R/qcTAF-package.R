@@ -27,6 +27,15 @@
 #'   \code{\link{qc.all.scripts.exist}}    \tab all scripts exist
 #' }
 #'
+#' \emph{Validation with required and optional checks:}
+#' \tabular{ll}{
+#'   \code{\link{qc.validate}}  \tab run checks in a validation profile\cr
+#'   \code{\link{qc.checks}}    \tab list checks in a validation profile\cr
+#'   \code{\link{qc.passed}}    \tab no required check failed\cr
+#'   \code{\link{qc.summary}}   \tab summary list, e.g. for JSON\cr
+#'   \code{\link{qc.markdown}}  \tab summary Markdown table
+#' }
+#'
 #' @author Arni Magnusson and Colin Millar.
 
 "_PACKAGE"

@@ -41,6 +41,9 @@
 #' \code{\link{qc.only.relative.paths}} checks if scripts use only relative
 #' paths.
 #'
+#' \code{\link{qc.validate}} runs checks in a validation profile, where some
+#' checks are optional.
+#'
 #' \code{\link{qcTAF-package}} gives an overview of the package.
 #'
 #' @examples
