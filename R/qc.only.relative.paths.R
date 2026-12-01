@@ -4,6 +4,12 @@
 #' only relative paths.
 #'
 #' @details
+#' Scripts are checked in the main analysis folder and its subfolders, such
+#' as \verb{boot}, except folders containing data, software, or results:
+#' \verb{boot/initial}, \verb{boot/data}, \verb{boot/software},
+#' \verb{boot/library}, \verb{data}, \verb{model}, \verb{method},
+#' \verb{output}, \verb{report}, and \verb{renv}.
+#'
 #' URLs such as \verb{https://} and \verb{ftp://} are ignored, but
 #' \verb{file://} URLs are checked, since they can point to absolute paths.
 #' Lines starting with \verb{#} or \verb{\%} are ignored, as are
@@ -23,7 +29,7 @@
 #' qc.only.relative.paths("rjm-347d")
 #' }
 #'
-#' @importFrom TAF model.script
+#' @importFrom TAF boot.dir
 #'
 #' @export
 
@@ -34,8 +40,12 @@ qc.only.relative.paths <- function(analysis=".")
     return(FALSE)
   owd <- setwd(analysis)
   on.exit(setwd(owd))
-  files <- dir(pattern="\\.(R|Rmd|Rnw|r|rmd|rnw|qmd)$")
-  files <- grep("^README\\.", files, ignore.case=TRUE, invert=TRUE, value=TRUE)
+  files <- dir(pattern="\\.(R|Rmd|Rnw|r|rmd|rnw|qmd)$", recursive=TRUE)
+  files <- grep("(^|/)README\\.[^/]*$", files, ignore.case=TRUE, invert=TRUE,
+                value=TRUE)
+  skip <- paste0("^(", boot.dir(), "/(initial|data|software|library)|",
+                 "data|model|method|output|report|renv)/")
+  files <- grep(skip, files, invert=TRUE, value=TRUE)
   if(length(files) == 0)
     return(TRUE)
 
