@@ -17,6 +17,12 @@ Check if scripts (\verb{*.R}, \verb{*.Rmd}, \verb{Rnw}, \verb{*.qmd}) use
 only relative paths.
 }
 \details{
+Scripts are checked in the main analysis folder and its subfolders, such
+as \verb{boot}, except folders containing data, software, or results:
+\verb{boot/initial}, \verb{boot/data}, \verb{boot/software},
+\verb{boot/library}, \verb{data}, \verb{model}, \verb{method},
+\verb{output}, \verb{report}, and \verb{renv}.
+
 URLs such as \verb{https://} and \verb{ftp://} are ignored, but
 \verb{file://} URLs are checked, since they can point to absolute paths.
 Lines starting with \verb{#} or \verb{\%} are ignored, as are

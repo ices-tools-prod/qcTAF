@@ -5,7 +5,7 @@ library(qcTAF)
 relative <- function(line, file="data.R")
 {
   dir <- tempfile("analysis")
-  dir.create(dir)
+  dir.create(dirname(file.path(dir, file)), recursive=TRUE)
   writeLines(line, file.path(dir, file), useBytes=TRUE)
   qc.only.relative.paths(dir)
 }
@@ -51,3 +51,26 @@ stopifnot(!relative('install.packages("C:/work/TAF.zip")', "report.Rmd"))
 stopifnot(relative("# \xe6\xf8\xe5 https://ices.dk"))
 stopifnot(relative('x <- "\xe6\xf8\xe5" # https://ices.dk'))
 stopifnot(!relative('x <- "\xe6\xf8\xe5"; setwd("C:/work")'))
+
+## Scripts in subfolders are checked
+
+stopifnot(!relative('setwd("C:/work")', "boot/sam_data.R"))
+stopifnot(!relative('setwd("C:/work")', "utilities/plot.R"))
+stopifnot(!relative('setwd("C:/work")', "bootstrap/x.R"))
+stopifnot(relative('download.file("https://ices.dk/x.csv", "x.csv")',
+                   "boot/sam_data.R"))
+
+## Folders containing data, software, or results are not checked
+
+for(f in c("boot/initial/data/x.R", "boot/data/x.R", "boot/software/x.R",
+           "boot/library/x.R", "data/x.R", "model/x.R", "method/x.R",
+           "output/x.R", "report/x.Rmd", "renv/activate.R"))
+  stopifnot(relative('setwd("C:/work")', f))
+
+## Older analyses with a bootstrap folder
+
+stopifnot(relative('setwd("C:/work")', "bootstrap/data/x.R"))
+
+## README files in subfolders are not checked
+
+stopifnot(relative('setwd("C:/work")', "boot/README.Rmd"))

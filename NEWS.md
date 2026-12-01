@@ -5,6 +5,9 @@
   URLs such as https:// and ftp:// (but not file://), and README files. It
   returns TRUE when no scripts are found.
 
+* Changed qc.only.relative.paths() to also check scripts in subfolders, such as
+  boot, except folders containing data, software, or results.
+
 * Fixed qc.initial.data() so it compares files inside folder entries, instead
   of returning NA when DATA.bib contains folder entries.
 
