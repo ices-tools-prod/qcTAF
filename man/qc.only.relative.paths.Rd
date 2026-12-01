@@ -16,6 +16,12 @@ qc.only.relative.paths(analysis = ".")
 Check if scripts (\verb{*.R}, \verb{*.Rmd}, \verb{Rnw}, \verb{*.qmd}) use
 only relative paths.
 }
+\details{
+URLs such as \verb{https://} and \verb{ftp://} are ignored, but
+\verb{file://} URLs are checked, since they can point to absolute paths.
+Lines starting with \verb{#} or \verb{\%} are ignored, as are
+\verb{README} files.
+}
 \examples{
 \dontrun{
 qc.only.relative.paths("rjm-347d")

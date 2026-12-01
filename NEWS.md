@@ -2,8 +2,8 @@
 
 * Improved qc.only.relative.paths() to include Rnw files when scanning code. It
   now has a lower false-positive rate, by ignoring #comment and %comment lines,
-  as well as lines containing {https, (https, and space before https. It returns
-  TRUE when no scripts are found.
+  URLs such as https:// and ftp:// (but not file://), and README files. It
+  returns TRUE when no scripts are found.
 
 * Added function qc.validate() to run checks in a validation profile ("pre-run"
   or "post-run"), where some checks are optional. A failed optional check is a
