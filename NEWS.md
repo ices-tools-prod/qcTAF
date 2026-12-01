@@ -5,6 +5,12 @@
   as well as lines containing {https, (https, and space before https. It returns
   TRUE when no scripts are found.
 
+* Added function qc.validate() to run checks in a validation profile ("pre-run"
+  or "post-run"), where some checks are optional. A failed optional check is a
+  warning rather than a failure. SOFTWARE.bib is optional, but if it exists it
+  must be valid. Added helper functions qc.checks(), qc.passed(), qc.summary(),
+  and qc.markdown().
+
 
 
 
