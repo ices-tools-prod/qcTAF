@@ -15,6 +15,11 @@ qc.initial.data(analysis = ".")
 \description{
 Check if initial data files have the same contents as boot data files.
 }
+\details{
+Files are compared recursively, so files inside folder entries are
+compared by their path within the folder. Files that exist in only one of
+\verb{boot/initial/data} and \verb{boot/data} are not compared.
+}
 \examples{
 \dontrun{
 qc.initial.data("rjm-347d")

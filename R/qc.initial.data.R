@@ -2,6 +2,11 @@
 #'
 #' Check if initial data files have the same contents as boot data files.
 #'
+#' @details
+#' Files are compared recursively, so files inside folder entries are
+#' compared by their path within the folder. Files that exist in only one of
+#' \verb{boot/initial/data} and \verb{boot/data} are not compared.
+#'
 #' @param analysis directory containing a TAF analysis.
 #'
 #' @return \code{TRUE} if test succeeds, otherwise \code{FALSE}.
@@ -28,8 +33,8 @@ qc.initial.data <- function(analysis=".")
     return(FALSE)
   owd <- setwd(analysis)
   on.exit(setwd(owd))
-  initfiles <- dir(file.path(boot.dir(), "initial/data"))
-  datafiles <- dir(file.path(boot.dir(), "data"))
+  initfiles <- dir(file.path(boot.dir(), "initial/data"), recursive=TRUE)
+  datafiles <- dir(file.path(boot.dir(), "data"), recursive=TRUE)
   files <- intersect(initfiles, datafiles)
 
   # 2  Test
