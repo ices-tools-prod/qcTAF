@@ -5,6 +5,9 @@
   URLs such as https:// and ftp:// (but not file://), and README files. It
   returns TRUE when no scripts are found.
 
+* Fixed qc.initial.data() so it compares files inside folder entries, instead
+  of returning NA when DATA.bib contains folder entries.
+
 * Added function qc.validate() to run checks in a validation profile ("pre-run"
   or "post-run"), where some checks are optional. A failed optional check is a
   warning rather than a failure. SOFTWARE.bib is optional, but if it exists it
